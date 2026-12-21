@@ -10,7 +10,7 @@
 html{scroll-behavior:smooth}
 body{background:#fdf8f3;color:#5b4a3f;text-align:center;overflow:hidden}
 body.buka{overflow:auto}
-.cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;background:linear-gradient(rgba(60,40,20,.45),rgba(60,40,20,.55)),url('cover.jpg') center/cover;color:#fff;transition:1s}
+.cover{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;background-color:#8a6d4b;background-image:linear-gradient(rgba(60,40,20,.45),rgba(60,40,20,.55)),url('cover.jpg');background-position:center;background-size:cover;color:#fff;transition:1s;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .cover.hilang{transform:translateY(-100%);opacity:0;pointer-events:none}
 .nama{font-family:'Great Vibes',cursive;font-size:68px;line-height:1.1;margin:14px 0}
 .btn{display:inline-block;margin-top:22px;background:#b08d57;color:#fff;padding:13px 28px;border-radius:30px;text-decoration:none;border:0;cursor:pointer}
@@ -18,9 +18,9 @@ section{padding:65px 20px;max-width:700px;margin:auto}
 .judul{font-family:'Great Vibes',cursive;font-size:46px;color:#b08d57;margin-bottom:16px}
 .card{background:#fff;padding:28px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.07);margin:18px 0}
 .foto{width:100%;border-radius:18px}
-.foto-bulat{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid #b08d57;margin:auto;display:block}
+.foto-bulat{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid #b08d57;margin:auto;display:block;background:#e8dcc8}
 .galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.galeri img{width:100%;height:190px;object-fit:cover;border-radius:14px}
+.galeri img{width:100%;height:190px;object-fit:cover;border-radius:14px;background:#e8dcc8}
 .countdown{display:flex;justify-content:center;gap:10px}
 .countdown div{background:#b08d57;color:#fff;width:70px;padding:12px 0;border-radius:12px}
 .countdown b{font-size:22px;display:block}
@@ -28,4 +28,124 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd
 .reveal{opacity:0;transform:translateY(35px);transition:1s}
 .reveal.muncul{opacity:1;transform:none}
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;background:rgba(255,255,255,.94);display:none;gap:4px;padding:8px 12px;border-radius:30px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:40}
-.nav a{text-decoration:none;font-size
+.nav a{text-decoration:none;font-size:21px;padding:6px 9px}
+#btnMusik{position:fixed;right:18px;bottom:78px;width:50px;height:50px;border-radius:50%;border:0;background:#b08d57;color:#fff;font-size:21px;display:none;z-index:41;cursor:pointer}
+footer{padding:35px 20px 110px;background:#f3e8d8}
+</style>
+</head>
+<body>
+
+<audio id="musik" loop>
+<source src="https://bgm.kurashi-dougu-memo.com/_emdash/api/media/file/01M9Y3Z2AKVYPYA8YDGK82J60J.mp3" type="audio/mpeg">
+</audio>
+<button id="btnMusik" onclick="toggleMusik()">⏸️</button>
+
+<div class="cover" id="cover">
+  <p style="letter-spacing:3px">THE WEDDING OF</p>
+  <div class="nama">Arif & Maya</div>
+  <p>Minggu, 20 Desember 2026</p>
+  <p style="margin-top:32px">Kepada Yth.<br>Bapak/Ibu/Saudara/i<br><b id="namaTamuCover" style="font-size:20px">Tamu Undangan</b></p>
+  <button class="btn" onclick="bukaUndangan()">💌 Buka Undangan</button>
+</div>
+
+<nav class="nav" id="nav">
+  <a href="#mempelai">💑</a><a href="#acara">📅</a><a href="#galeri">📸</a><a href="#rsvp">💬</a><a href="#amplop">🎁</a>
+</nav>
+
+<section id="mempelai" class="reveal">
+  <p>Assalamu'alaikum Warahmatullahi Wabarakatuh</p><br>
+  <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:</p>
+  <div class="card">
+    <img class="foto-bulat" src="foto-andi.jpg"><div class="judul">Arif Rahman</div>
+    <p>Putra dari Bapak Ahmad & Ibu Fatimah</p>
+    <h2 style="margin:20px;color:#b08d57">&</h2>
+    <img class="foto-bulat" src="foto-sari.jpg"><div class="judul">Maya Safitri</div>
+    <p>Putri dari Bapak Budi & Ibu Ani</p>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="judul">Love Story</div>
+  <div class="card"><b>Pertama Bertemu</b><p>Kami pertama kali bertemu dan saling mengenal.</p></div>
+  <div class="card"><b>Lamaran</b><p>Dengan niat baik, kami melangkah ke jenjang yang lebih serius.</p></div>
+  <div class="card"><b>Pernikahan</b><p>Insya Allah kami akan mengikat janji suci pernikahan.</p></div>
+</section>
+
+<section id="acara" class="reveal">
+  <div class="judul">Save The Date</div>
+  <div class="countdown">
+    <div><b id="hari">0</b>Hari</div><div><b id="jam">0</b>Jam</div>
+    <div><b id="menit">0</b>Menit</div><div><b id="detik">0</b>Detik</div>
+  </div>
+  <div class="card"><h3>AKAD NIKAH</h3><br><p><b>Minggu, 20 Desember 2026</b><br>09.00 WITA</p></div>
+  <div class="card"><h3>RESEPSI</h3><br><p><b>Minggu, 20 Desember 2026</b><br>11.00 - 14.00 WITA<br><br>Gedung Serbaguna Martapura</p>
+  <a class="btn" href="https://maps.google.com/?q=Martapura" target="_blank">📍 Lihat Lokasi</a></div>
+</section>
+
+<section id="galeri" class="reveal">
+  <div class="judul">Our Moments</div>
+  <img class="foto" src="foto1.jpg">
+  <div class="galeri" style="margin-top:10px">
+    <img src="foto2.jpg"><img src="foto3.jpg"><img src="foto4.jpg"><img src="cover.jpg">
+  </div>
+</section>
+
+<section id="amplop" class="reveal">
+  <div class="judul">Amplop Digital</div>
+  <div class="card">
+    <p><b>BCA</b><br><span id="rekening">1234567890</span><br>a.n. Arif Rahman</p>
+    <button class="btn" onclick="salin()">Salin Nomor</button>
+  </div>
+</section>
+
+<section id="rsvp" class="reveal">
+  <div class="judul">RSVP & Ucapan</div>
+  <div class="card">
+    <input id="nama" placeholder="Nama kamu">
+    <select id="hadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
+    <textarea id="ucapan" placeholder="Tulis ucapan & doa..."></textarea>
+    <button class="btn" style="width:100%" onclick="kirim()">Kirim Ucapan</button>
+    <div id="daftar" style="text-align:left;margin-top:20px"></div>
+  </div>
+</section>
+
+<footer>Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.<br><br><b>Arif & Maya</b></footer>
+
+<script>
+const params=new URLSearchParams(location.search);
+const tamu=params.get('to');
+if(tamu){
+  document.getElementById('namaTamuCover').textContent=tamu;
+  document.getElementById('nama').value=tamu;
+}
+const musik=document.getElementById('musik');
+function bukaUndangan(){
+  document.getElementById('cover').classList.add('hilang');
+  document.body.classList.add('buka');
+  document.getElementById('nav').style.display='flex';
+  document.getElementById('btnMusik').style.display='block';
+  musik.play();
+}
+function toggleMusik(){
+  const b=document.getElementById('btnMusik');
+  if(musik.paused){musik.play();b.textContent='⏸️'}else{musik.pause();b.textContent='🎵'}
+}
+const target=new Date('2026-12-20T09:00:00').getTime();
+setInterval(()=>{
+  let s=Math.max(0,target-Date.now());
+  hari.textContent=Math.floor(s/86400000);
+  jam.textContent=Math.floor(s/3600000)%24;
+  menit.textContent=Math.floor(s/60000)%60;
+  detik.textContent=Math.floor(s/1000)%60;
+},1000);
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('muncul')}));
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function salin(){navigator.clipboard.writeText(document.getElementById('rekening').textContent);alert('Nomor rekening tersalin')}
+function kirim(){
+  if(!nama.value||!ucapan.value)return alert('Isi nama dan ucapan dulu ya');
+  daftar.innerHTML+=`<p><b>${nama.value}</b> (${hadir.value})<br>${ucapan.value}</p><hr style="margin:12px 0;border:0;border-top:1px solid #eee">`;
+  ucapan.value='';
+}
+</script>
+</body>
+</html>
