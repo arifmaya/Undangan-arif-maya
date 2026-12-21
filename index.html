@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Arif & Maya</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
 body{background:#fdf8f3;color:#5b4a3f;text-align:center}
@@ -24,6 +24,10 @@ section{padding:60px 20px;max-width:700px;margin:auto}
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
 footer{padding:35px 20px;background:#f3e8d8}
 #btnMusik{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;border:0;background:#b08d57;color:#fff;font-size:21px;display:none;z-index:99}
+.logo-aladin{width:200px;color:#1d2ee0;line-height:1}
+.logo-aladin .bank{font-size:17px;font-weight:800;margin-left:4px}
+.logo-aladin .aladin{font-size:52px;font-weight:800;letter-spacing:-2px}
+.logo-aladin .syariah{font-size:17px;font-weight:600;text-align:right;margin-top:-4px}
 </style>
 </head>
 <body>
@@ -56,82 +60,4 @@ footer{padding:35px 20px;background:#f3e8d8}
 <div class="card"><b>Pertama Bertemu</b><p>Kami pertama kali bertemu dan saling mengenal.</p></div>
 <div class="card"><b>Lamaran</b><p>Dengan niat baik, kami melangkah ke jenjang yang lebih serius.</p></div>
 <div class="card"><b>Pernikahan</b><p>Insya Allah kami akan mengikat janji suci pernikahan.</p></div>
-</section>
-
-<section>
-<div class="judul">Save The Date</div>
-<div class="countdown">
-<div><b id="hari">0</b>Hari</div><div><b id="jam">0</b>Jam</div>
-<div><b id="menit">0</b>Menit</div><div><b id="detik">0</b>Detik</div>
-</div>
-<div class="card"><h3>AKAD NIKAH</h3><br><p><b>Minggu, 20 Desember 2026</b><br>09.00 WITA</p></div>
-<div class="card"><h3>RESEPSI</h3><br><p><b>Minggu, 20 Desember 2026</b><br>11.00 - 14.00 WITA<br><br>Gedung Serbaguna Martapura</p>
-<a class="btn" href="https://maps.google.com/?q=Martapura" target="_blank">📍 Lihat Lokasi</a></div>
-</section>
-
-<section>
-<div class="judul">Our Moments</div>
-<img class="foto" src="foto1.jpg">
-<div class="galeri">
-<img src="foto2.jpg"><img src="foto3.jpg"><img src="foto4.jpg"><img src="cover.jpg">
-</div>
-</section>
-
-<section>
-<div class="judul">Amplop Digital</div>
-<div class="card" style="background:linear-gradient(135deg,#ffffff,#dbeafe);color:#1e3a8a;text-align:left;border:2px solid #2563eb">
-<div style="display:flex;align-items:center;gap:12px">
-<svg width="52" height="52" viewBox="0 0 100 100">
-<defs><linearGradient id="biru" x1="0" y1="1" x2="1" y2="0">
-<stop offset="0" stop-color="#1d2ee0"/><stop offset="1" stop-color="#38bdf8"/>
-</linearGradient></defs>
-<path d="M50 5 L95 95 L72 95 L50 48 L28 95 L5 95 Z" fill="url(#biru)"/>
-<path d="M38 72 L62 72 L68 84 L32 84 Z" fill="#1d2ee0"/>
-</svg>
-<div style="line-height:1.1">
-<div style="font-size:30px;font-weight:bold;color:#1d2ee0">aladin</div>
-<div style="font-size:13px;letter-spacing:2px;color:#2563eb">BANK SYARIAH</div>
-</div>
-</div>
-<div style="width:46px;height:34px;background:linear-gradient(135deg,#fde68a,#f59e0b);border-radius:7px;margin:24px 0 18px"></div>
-<p style="letter-spacing:2px;font-size:20px;font-weight:bold" id="rekening">50425349823</p>
-<p style="margin-top:14px">ARIF RAHMAN</p>
-<button class="btn" style="background:#1d2ee0;width:100%" onclick="navigator.clipboard.writeText(document.getElementById('rekening').innerText);alert('Nomor rekening tersalin')">Salin Nomor</button>
-</div>
-</section>
-
-<section>
-<div class="judul">Ucapan</div>
-<div class="card">
-<input id="nama" placeholder="Nama kamu">
-<select id="hadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
-<textarea id="ucapan" placeholder="Tulis ucapan & doa..."></textarea>
-<button class="btn" style="width:100%" onclick="kirim()">Kirim Ucapan</button>
-<div id="daftar" style="text-align:left;margin-top:20px"></div>
-</div>
-</section>
-
-<footer>Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.<br><br><b>Arif & Maya</b></footer>
-
-<script>
-var tamu=new URLSearchParams(location.search).get('to');
-if(tamu){document.getElementById('tamu').innerText=tamu;document.getElementById('nama').value=tamu;}
-var target=new Date('2026-12-20T09:00:00').getTime();
-setInterval(function(){
-var s=Math.max(0,target-Date.now());
-document.getElementById('hari').innerText=Math.floor(s/86400000);
-document.getElementById('jam').innerText=Math.floor(s/3600000)%24;
-document.getElementById('menit').innerText=Math.floor(s/60000)%60;
-document.getElementById('detik').innerText=Math.floor(s/1000)%60;
-},1000);
-function kirim(){
-var n=document.getElementById('nama').value;
-var h=document.getElementById('hadir').value;
-var u=document.getElementById('ucapan').value;
-if(!n||!u){alert('Isi nama dan ucapan dulu ya');return;}
-document.getElementById('daftar').innerHTML+='<p><b>'+n+'</b> ('+h+')<br>'+u+'</p><hr style="margin:12px 0;border:0;border-top:1px solid #eee">';
-document.getElementById('ucapan').value='';
-}
-</script>
-</body>
-</html>
+</section
