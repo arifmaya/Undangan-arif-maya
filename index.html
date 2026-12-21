@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Undangan Arif & Maya</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
 body{background:#fdf8f3;color:#5b4a3f;text-align:center}
-#cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;background-color:#8a6d4b;background-image:linear-gradient(rgba(60,40,20,.45),rgba(60,40,20,.55)),url(cover.jpg);background-position:center;background-size:cover;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#cover{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:30px;background:#8a6d4b url(cover.jpg) center/cover;color:#fff;text-shadow:0 2px 8px #000}
 .nama{font-family:'Great Vibes',cursive;font-size:68px;margin:14px 0}
 .btn{display:inline-block;margin-top:22px;background:#b08d57;color:#fff;padding:14px 30px;border-radius:30px;border:0;font-size:16px;cursor:pointer;text-decoration:none}
 section{padding:60px 20px;max-width:700px;margin:auto}
@@ -16,7 +15,7 @@ section{padding:60px 20px;max-width:700px;margin:auto}
 .card{background:#fff;padding:28px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.07);margin:18px 0}
 .foto{width:100%;border-radius:18px}
 .bulat{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid #b08d57;background:#e8dcc8}
-.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .galeri img{width:100%;height:190px;object-fit:cover;border-radius:14px;background:#e8dcc8}
 .countdown{display:flex;justify-content:center;gap:10px}
 .countdown div{background:#b08d57;color:#fff;width:70px;padding:12px 0;border-radius:12px}
@@ -24,16 +23,15 @@ section{padding:60px 20px;max-width:700px;margin:auto}
 input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
 footer{padding:35px 20px;background:#f3e8d8}
 #btnMusik{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;border:0;background:#b08d57;color:#fff;font-size:21px;display:none;z-index:99}
-</style>
-</head>
-<body>
+</style></head><body>
+
 <audio id="musik" loop src="https://bgm.kurashi-dougu-memo.com/_emdash/api/media/file/01M9Y3Z2AKVYPYA8YDGK82J60J.mp3"></audio>
 <button id="btnMusik" onclick="var m=document.getElementById('musik');if(m.paused){m.play();this.innerHTML='⏸️'}else{m.pause();this.innerHTML='🎵'}">⏸️</button>
 
 <div id="cover">
 <p style="letter-spacing:3px">THE WEDDING OF</p>
 <div class="nama">Arif & Maya</div>
-<p>Minggu, 20 Desember 2026</p>
+<p>Senin, 18 Januari 2027</p>
 <p style="margin-top:32px">Kepada Yth.<br>Bapak/Ibu/Saudara/i<br><b id="tamu" style="font-size:20px">Tamu Undangan</b></p>
 <button class="btn" onclick="document.getElementById('cover').style.display='none';document.getElementById('btnMusik').style.display='block';document.getElementById('musik').play();window.scrollTo(0,0)">💌 Buka Undangan</button>
 </div>
@@ -47,80 +45,60 @@ footer{padding:35px 20px;background:#f3e8d8}
 <h2 style="margin:20px;color:#b08d57">&</h2>
 <img class="bulat" src="foto-sari.jpg"><div class="judul">Maya Safitri</div>
 <p>Putri dari Bapak Budi & Ibu Ani</p>
-</div>
-</section>
+</div></section>
 
-<section>
-<div class="judul">Love Story</div>
+<section><div class="judul">Love Story</div>
 <div class="card"><b>Pertama Bertemu</b><p>Kami pertama kali bertemu dan saling mengenal.</p></div>
 <div class="card"><b>Lamaran</b><p>Dengan niat baik, kami melangkah ke jenjang yang lebih serius.</p></div>
 <div class="card"><b>Pernikahan</b><p>Insya Allah kami akan mengikat janji suci pernikahan.</p></div>
 </section>
 
-<section>
-<div class="judul">Save The Date</div>
+<section><div class="judul">Save The Date</div>
 <div class="countdown">
 <div><b id="hari">0</b>Hari</div><div><b id="jam">0</b>Jam</div>
 <div><b id="menit">0</b>Menit</div><div><b id="detik">0</b>Detik</div>
 </div>
-<div class="card"><h3>AKAD NIKAH</h3><br><p><b>Minggu, 20 Desember 2026</b><br>09.00 WITA</p></div>
-<div class="card"><h3>RESEPSI</h3><br><p><b>Minggu, 20 Desember 2026</b><br>11.00 - 14.00 WITA<br><br>Gedung Serbaguna Martapura</p>
+<div class="card"><h3>AKAD NIKAH</h3><br><p><b>Senin, 18 Januari 2027</b><br>09.00 WITA</p></div>
+<div class="card"><h3>RESEPSI</h3><br><p><b>Minggu, 31 Januari 2027</b><br>11.00 - 14.00 WITA<br><br>Gedung Serbaguna Martapura</p>
 <a class="btn" href="https://maps.google.com/?q=Martapura" target="_blank">📍 Lihat Lokasi</a></div>
 </section>
 
-<section>
-<div class="judul">Our Moments</div>
+<section><div class="judul">Our Moments</div>
 <img class="foto" src="foto1.jpg">
 <div class="galeri"><img src="foto2.jpg"><img src="foto3.jpg"><img src="foto4.jpg"><img src="cover.jpg"></div>
 </section>
 
-<section>
-<div class="judul">Amplop Digital</div>
-<div class="card" style="background:#ffffff;color:#1e3a8a;text-align:left;border:2px solid #2563eb">
+<section><div class="judul">Amplop Digital</div>
+<div class="card" style="color:#1e3a8a;text-align:left;border:2px solid #2563eb">
 <div style="width:190px;color:#1d2ee0;line-height:1">
 <div style="font-size:16px;font-weight:bold">Bank</div>
 <div style="font-size:50px;font-weight:bold;letter-spacing:-2px">Aladin</div>
-<div style="font-size:16px;text-align:right">Syariah</div>
-</div>
+<div style="font-size:16px;text-align:right">Syariah</div></div>
 <div style="width:46px;height:34px;background:#f59e0b;border-radius:7px;margin:24px 0 18px"></div>
 <p style="letter-spacing:2px;font-size:20px;font-weight:bold" id="rekening">50425349823</p>
 <p style="margin-top:14px">ARIF RAHMAN</p>
 <button class="btn" style="background:#1d2ee0;width:100%" onclick="navigator.clipboard.writeText(document.getElementById('rekening').innerText);alert('Nomor rekening tersalin')">Salin Nomor</button>
-</div>
-</section>
+</div></section>
 
-<section>
-<div class="judul">Ucapan</div>
+<section><div class="judul">Ucapan</div>
 <div class="card">
 <input id="nama" placeholder="Nama kamu">
 <select id="hadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
 <textarea id="ucapan" placeholder="Tulis ucapan & doa..."></textarea>
 <button class="btn" style="width:100%" onclick="kirim()">Kirim Ucapan</button>
 <div id="daftar" style="text-align:left;margin-top:20px"></div>
-</div>
-</section>
+</div></section>
 
 <footer>Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.<br><br><b>Arif & Maya</b></footer>
 
 <script>
-var tamu=new URLSearchParams(location.search).get('to');
-if(tamu){document.getElementById('tamu').innerText=tamu;document.getElementById('nama').value=tamu;}
-var target=new Date('2026-12-20T09:00:00').getTime();
-setInterval(function(){
-var s=Math.max(0,target-Date.now());
-document.getElementById('hari').innerText=Math.floor(s/86400000);
-document.getElementById('jam').innerText=Math.floor(s/3600000)%24;
-document.getElementById('menit').innerText=Math.floor(s/60000)%60;
-document.getElementById('detik').innerText=Math.floor(s/1000)%60;
-},1000);
-function kirim(){
-var n=document.getElementById('nama').value;
-var h=document.getElementById('hadir').value;
-var u=document.getElementById('ucapan').value;
-if(!n||!u){alert('Isi nama dan ucapan dulu ya');return;}
-document.getElementById('daftar').innerHTML+='<p><b>'+n+'</b> ('+h+')<br>'+u+'</p><hr>';
-document.getElementById('ucapan').value='';
-}
+var t=new URLSearchParams(location.search).get('to');
+if(t){document.getElementById('tamu').innerText=t;document.getElementById('nama').value=t}
+var target=new Date('2027-01-18T09:00:00').getTime();
+setInterval(function(){var s=Math.max(0,target-Date.now());
+hari.innerText=Math.floor(s/86400000);jam.innerText=Math.floor(s/3600000)%24;
+menit.innerText=Math.floor(s/60000)%60;detik.innerText=Math.floor(s/1000)%60},1000);
+function kirim(){if(!nama.value||!ucapan.value)return alert('Isi nama dan ucapan dulu ya');
+daftar.innerHTML+='<p><b>'+nama.value+'</b> ('+hadir.value+')<br>'+ucapan.value+'</p><hr>';ucapan.value=''}
 </script>
-</body>
-</html>
+</body></html>
