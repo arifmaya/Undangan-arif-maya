@@ -16,6 +16,7 @@
       --text-light: #ffffff;
       --btn-gray: #d1d3d4;
       --btn-dark: #6f6c6b;
+      --aladin-blue: #0077b6;
       --dana-blue: #008ce6;
       --bri-blue: #00529c;
     }
@@ -545,6 +546,10 @@
       margin-bottom: 12px;
     }
 
+    .bank-logo.aladin {
+      color: var(--aladin-blue);
+    }
+
     .bank-logo.dana {
       color: var(--dana-blue);
     }
@@ -967,6 +972,18 @@
       </p>
       <div class="gift-cards">
         <div class="gift-card reveal reveal-zoom">
+          <div class="bank-logo aladin">BANK ALADIN SYARIAH</div>
+          <div class="account-number">50425349823</div>
+          <button class="btn-copy" data-copy="50425349823">
+            Copy
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+          </button>
+          <div class="account-name">a/n Arif Rahman</div>
+        </div>
+
+        <div class="gift-card reveal reveal-zoom">
           <div class="bank-logo dana">DANA</div>
           <div class="account-number">081545033637</div>
           <button class="btn-copy" data-copy="081545033637">
@@ -987,7 +1004,7 @@
               <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
             </svg>
           </button>
-          <div class="account-name">a/n Arif Rahman</div>
+          <div class="account-name">a/n Nor Maya Safitri</div>
         </div>
       </div>
 
@@ -1220,7 +1237,7 @@
       setTimeout(() => toast.classList.remove("show"), 2500);
     }
 
-    // Salin Nomor DANA / BRI
+    // Salin Nomor Aladin / DANA / BRI
     document.querySelectorAll(".btn-copy").forEach((btn) => {
       btn.addEventListener("click", () => {
         const value = btn.getAttribute("data-copy");
