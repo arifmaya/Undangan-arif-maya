@@ -430,9 +430,9 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.3);
     }
 
-    /* Love Gift Section */
+    /* Love Gift & Guestbook Section */
     .gift-section {
-      padding: 64px 24px 80px;
+      padding: 64px 20px 96px;
       background-color: var(--bg-gift);
       text-align: center;
       color: #222;
@@ -449,8 +449,8 @@
       background-color: #ffffff;
       border-radius: 14px;
       padding: 28px 20px;
-      max-width: 340px;
-      margin: 0 auto;
+      max-width: 360px;
+      margin: 0 auto 56px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.12);
     }
 
@@ -494,6 +494,148 @@
     .account-name {
       font-size: 0.9rem;
       font-weight: 600;
+      color: #333;
+    }
+
+    /* Doa & Ucapan */
+    .wishes-heading {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+      text-transform: uppercase;
+      color: #1c1b1b;
+    }
+
+    .wishes-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 24px 20px;
+      max-width: 380px;
+      margin: 0 auto 24px;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #e2e2e2;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: #222;
+      background-color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: #7c7775;
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #2b2b2b;
+      cursor: pointer;
+    }
+
+    .radio-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #1976d2;
+      cursor: pointer;
+    }
+
+    .btn-submit-wish {
+      width: 100%;
+      padding: 13px 20px;
+      background-color: #b8b5b4;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.25s;
+      margin-top: 4px;
+    }
+
+    .btn-submit-wish:hover {
+      background-color: #7c7775;
+    }
+
+    .wishes-list {
+      max-width: 380px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .wish-item {
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .wish-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .wish-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .wish-badge {
+      background-color: #3f3d3c;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .wish-message {
+      font-size: 0.9rem;
+      line-height: 1.5;
       color: #333;
     }
 
@@ -674,7 +816,7 @@
       <img id="moment-photo" class="moment-photo" src="" alt="Our Moment" />
     </section>
 
-    <!-- LOVE GIFT -->
+    <!-- LOVE GIFT & DOA UCAPAN -->
     <section class="gift-section">
       <h2 class="section-title">Love Gift</h2>
       <p class="gift-text">
@@ -691,6 +833,53 @@
         </button>
         <div class="account-name">a/n Arif Rahman</div>
       </div>
+
+      <!-- DOA & UCAPAN -->
+      <h2 class="wishes-heading">DOA &amp; UCAPAN</h2>
+      <form class="wishes-card" id="wish-form">
+        <div class="form-group">
+          <label class="form-label" for="wish-name">Nama</label>
+          <input
+            type="text"
+            id="wish-name"
+            class="form-control"
+            placeholder="Masukkan Nama"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="wish-message">Pesan</label>
+          <textarea
+            id="wish-message"
+            class="form-control"
+            placeholder="Masukkan Pesan"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Kamu akan hadir?</span>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="attendance" value="Hadir" checked />
+              <span>Hadir</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="attendance" value="Tidak Hadir" />
+              <span>Tidak Hadir</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="attendance" value="Ragu - ragu" />
+              <span>Ragu - ragu</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit-wish">Kirim</button>
+      </form>
+
+      <div class="wishes-list" id="wishes-list"></div>
     </section>
   </div>
 
@@ -720,7 +909,7 @@
       akadMapUrl: "https://maps.app.goo.gl/o2T19pCCDYUrRY1y9?g_st=ac",
       resepsiMapUrl: "https://maps.app.goo.gl/KMnKjMhkCouHfFun6?g_st=ac",
       bankNumber: "50425349823",
-      musicUrl: "", // Masukkan URL file .mp3 di sini jika ada
+      musicUrl: "",
       images: {
         cover: "cover.jpg",
         hero: "hero.jpg",
@@ -761,7 +950,6 @@
     sliderMain.src = CONFIG.images.gallery[0];
 
     CONFIG.images.gallery.forEach((url, index) => {
-      // Grid item
       const img = document.createElement("img");
       img.src = url;
       img.alt = "Gallery " + (index + 1);
@@ -771,7 +959,6 @@
       };
       galleryGrid.appendChild(img);
 
-      // Slider thumbnail
       const thumb = document.createElement("img");
       thumb.src = url;
       if (index === 0) thumb.classList.add("active");
@@ -819,14 +1006,81 @@
       }
     });
 
+    // Toast Helper
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
     // Salin Nomor Rekening
     document.getElementById("btn-copy").addEventListener("click", () => {
       navigator.clipboard.writeText(CONFIG.bankNumber).then(() => {
-        const toast = document.getElementById("toast");
-        toast.classList.add("show");
-        setTimeout(() => toast.classList.remove("show"), 2500);
+        showToast("Nomor rekening disalin!");
       });
     });
+
+    // Doa & Ucapan (tersimpan di localStorage browser)
+    const STORAGE_KEY = "arif_maya_wishes_v1";
+    const wishesListEl = document.getElementById("wishes-list");
+    const wishForm = document.getElementById("wish-form");
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getWishes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderWishes() {
+      const wishes = getWishes();
+      if (!wishes.length) {
+        wishesListEl.innerHTML = "";
+        return;
+      }
+
+      wishesListEl.innerHTML = wishes.map(item => `
+        <div class="wish-item">
+          <div class="wish-header">
+            <span class="wish-name">${escapeHtml(item.name)}</span>
+            <span class="wish-badge">${escapeHtml(item.attendance)}</span>
+          </div>
+          <p class="wish-message">${escapeHtml(item.message)}</p>
+        </div>
+      `).join("");
+    }
+
+    wishForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("wish-name");
+      const messageInput = document.getElementById("wish-message");
+      const attendance = document.querySelector('input[name="attendance"]:checked').value;
+
+      const name = nameInput.value.trim();
+      const message = messageInput.value.trim();
+      if (!name || !message) return;
+
+      const wishes = getWishes();
+      wishes.unshift({ name, message, attendance });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+
+      renderWishes();
+      wishForm.reset();
+      showToast("Ucapan & doa terkirim!");
+    });
+
+    renderWishes();
   </script>
 </body>
 </html>
