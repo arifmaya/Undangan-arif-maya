@@ -1020,12 +1020,12 @@
   </div>
 
   <!-- FLOATING AUDIO CONTROL -->
-  <audio id="bg-music" loop>
+  <audio id="bg-music" loop preload="auto">
     <source src="" type="audio/mpeg" />
   </audio>
   <button id="music-btn" aria-label="Toggle Musik">
     <svg id="music-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      <path d="M8 5v14l11-7z"/>
     </svg>
   </button>
 
@@ -1045,7 +1045,7 @@
       akadMapUrl: "https://maps.app.goo.gl/o2T19pCCDYUrRY1y9?g_st=ac",
       resepsiMapUrl: "https://maps.app.goo.gl/KMnKjMhkCouHfFun6?g_st=ac",
       bankNumber: "50425349823",
-      musicUrl: "",
+      musicUrl: "musik.mp3", // Upload file musik.mp3 di folder yang sama dengan index.html
       images: {
         cover: "cover.jpg",
         hero: "hero.jpg",
@@ -1127,7 +1127,7 @@
       revealItems.forEach((el) => el.classList.add("is-visible"));
     }
 
-    // Pastikan animasi cover & hero tampil saat dibuka
+    // Pastikan animasi cover tampil saat dibuka
     document.querySelectorAll("#cover .reveal").forEach((el) => el.classList.add("is-visible"));
 
     // Buka Undangan & Audio
@@ -1136,10 +1136,26 @@
     const musicIcon = document.getElementById("music-icon");
     let isPlaying = false;
 
+    function setMusicIcon(playing) {
+      musicIcon.innerHTML = playing
+        ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+    }
+
     if (CONFIG.musicUrl) {
       bgMusic.querySelector("source").src = CONFIG.musicUrl;
       bgMusic.load();
     }
+
+    bgMusic.addEventListener("play", () => {
+      isPlaying = true;
+      setMusicIcon(true);
+    });
+
+    bgMusic.addEventListener("pause", () => {
+      isPlaying = false;
+      setMusicIcon(false);
+    });
 
     document.getElementById("btn-open").addEventListener("click", () => {
       document.getElementById("cover").classList.add("opened");
@@ -1153,9 +1169,9 @@
       }, 250);
 
       if (CONFIG.musicUrl) {
-        bgMusic.play().then(() => {
-          isPlaying = true;
-        }).catch(() => {});
+        bgMusic.play().catch(() => {
+          setMusicIcon(false);
+        });
       }
     });
 
@@ -1163,12 +1179,8 @@
       if (!CONFIG.musicUrl) return;
       if (isPlaying) {
         bgMusic.pause();
-        isPlaying = false;
-        musicIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
       } else {
-        bgMusic.play();
-        isPlaying = true;
-        musicIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+        bgMusic.play().catch(() => {});
       }
     });
 
