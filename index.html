@@ -50,6 +50,38 @@
       font-family: 'Cormorant Garamond', serif;
     }
 
+    /* Animasi Scroll Tulisan */
+    .reveal {
+      opacity: 0;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      will-change: transform, opacity;
+    }
+
+    .reveal-left {
+      transform: translateX(-48px);
+    }
+
+    .reveal-right {
+      transform: translateX(48px);
+    }
+
+    .reveal-zoom {
+      transform: scale(0.82);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
     /* Cover Overlay */
     #cover {
       position: fixed;
@@ -796,8 +828,8 @@
     <!-- COVER -->
     <div id="cover">
       <div class="cover-content">
-        <h1 class="cover-names" id="cover-names">Arif &amp; Maya</h1>
-        <div class="cover-to">
+        <h1 class="cover-names reveal reveal-zoom" id="cover-names">Arif &amp; Maya</h1>
+        <div class="cover-to reveal reveal-zoom">
           Kepada yth :<br />
           <strong id="guest-name">Bapak/Ibu/Saudara/i</strong>
         </div>
@@ -813,35 +845,35 @@
     <!-- HERO -->
     <section class="hero-section" id="hero">
       <div class="hero-content">
-        <h1 class="hero-names">Arif &amp; Maya</h1>
-        <p class="hero-date">31 . 01 . 27</p>
+        <h1 class="hero-names reveal reveal-zoom">Arif &amp; Maya</h1>
+        <p class="hero-date reveal reveal-zoom">31 . 01 . 27</p>
       </div>
     </section>
 
     <!-- COUPLE PROFILE -->
     <section class="couple-section">
-      <h2 class="section-title">The Wedding Of</h2>
-      <p class="opening-prayer">
+      <h2 class="section-title reveal reveal-zoom">The Wedding Of</h2>
+      <p class="opening-prayer reveal reveal-zoom">
         Ya Allah, dengan segala kesucian hati, kami bersujud memohon Ridho-Mu,
         untuk menuju Sunnah Rasul-Mu, membentuk keluarga yang sakinah, mawaddah, warohmah
       </p>
 
       <div class="couple-card groom">
-        <img id="groom-photo" class="couple-photo" src="" alt="Arif Rahman" />
-        <h3 class="couple-name">Arif Rahman</h3>
-        <p class="couple-parents">
+        <img id="groom-photo" class="couple-photo reveal reveal-left" src="" alt="Arif Rahman" />
+        <h3 class="couple-name reveal reveal-left">Arif Rahman</h3>
+        <p class="couple-parents reveal reveal-left">
           Putra dari pasangan :<br />
           Bapak Hasani &amp;<br />
           Ibu Yani Astuti (Alm)
         </p>
       </div>
 
-      <div class="ampersand">&amp;</div>
+      <div class="ampersand reveal reveal-zoom">&amp;</div>
 
       <div class="couple-card bride">
-        <img id="bride-photo" class="couple-photo" src="" alt="Maya Safitri" />
-        <h3 class="couple-name">Maya Safitri</h3>
-        <p class="couple-parents">
+        <img id="bride-photo" class="couple-photo reveal reveal-right" src="" alt="Maya Safitri" />
+        <h3 class="couple-name reveal reveal-right">Maya Safitri</h3>
+        <p class="couple-parents reveal reveal-right">
           Putri dari pasangan :<br />
           Bapak Adhi &amp;<br />
           Ibu Fitriah
@@ -852,37 +884,37 @@
     <!-- SAVE THE DATE -->
     <section class="event-section" id="event-section">
       <div class="event-content">
-        <h2 class="section-title">Save The Date</h2>
-        <img id="event-photo" class="event-highlight-photo" src="" alt="Save The Date" />
-        <p class="event-intro">
+        <h2 class="section-title reveal reveal-zoom">Save The Date</h2>
+        <img id="event-photo" class="event-highlight-photo reveal reveal-zoom" src="" alt="Save The Date" />
+        <p class="event-intro reveal reveal-zoom">
           Dengan memohon Ridho serta Rahmat Allah SWT, kami bermaksud menyelenggarakan
           Pernikahan kami yang Insya Allah akan diselenggarakan Pada :
         </p>
 
         <div class="event-block">
-          <h3 class="event-title">AKAD NIKAH</h3>
-          <p class="event-day">SENIN</p>
-          <p class="event-date serif">18 . 01 . 27</p>
-          <p class="event-time">Pukul : 09.00 WITA</p>
-          <svg class="pin-icon" viewBox="0 0 24 24">
+          <h3 class="event-title reveal reveal-zoom">AKAD NIKAH</h3>
+          <p class="event-day reveal reveal-left">SENIN</p>
+          <p class="event-date serif reveal reveal-zoom">18 . 01 . 27</p>
+          <p class="event-time reveal reveal-right">Pukul : 09.00 WITA</p>
+          <svg class="pin-icon reveal reveal-zoom" viewBox="0 0 24 24">
             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
           </svg>
-          <p class="event-location">KUA ARANIO</p>
-          <a id="akad-map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-map">
+          <p class="event-location reveal reveal-left">KUA ARANIO</p>
+          <a id="akad-map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-map reveal reveal-zoom">
             Lihat Map
           </a>
         </div>
 
         <div class="event-block">
-          <h3 class="event-title">RESEPSI</h3>
-          <p class="event-day">MINGGU</p>
-          <p class="event-date serif">31 . 01 . 27</p>
-          <p class="event-time">Pukul : 09.00 WITA</p>
-          <svg class="pin-icon" viewBox="0 0 24 24">
+          <h3 class="event-title reveal reveal-zoom">RESEPSI</h3>
+          <p class="event-day reveal reveal-right">MINGGU</p>
+          <p class="event-date serif reveal reveal-zoom">31 . 01 . 27</p>
+          <p class="event-time reveal reveal-left">Pukul : 09.00 WITA</p>
+          <svg class="pin-icon reveal reveal-zoom" viewBox="0 0 24 24">
             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
           </svg>
-          <p class="event-location">Rumah Mempelai Wanita</p>
-          <a id="resepsi-map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-map">
+          <p class="event-location reveal reveal-right">Rumah Mempelai Wanita</p>
+          <a id="resepsi-map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-map reveal reveal-zoom">
             Lihat Map
           </a>
         </div>
@@ -892,33 +924,33 @@
     <!-- GALLERY -->
     <section class="gallery-section">
       <div class="gallery-grid" id="gallery-grid"></div>
-      <img id="slider-main" class="slider-main" src="" alt="Gallery Highlight" />
+      <img id="slider-main" class="slider-main reveal reveal-zoom" src="" alt="Gallery Highlight" />
       <div class="slider-thumbs" id="slider-thumbs"></div>
     </section>
 
     <!-- OUR MOMENT -->
     <section class="moment-section">
-      <h2 class="section-title">Our Moment</h2>
-      <img id="moment-photo" class="moment-photo" src="" alt="Our Moment" />
+      <h2 class="section-title reveal reveal-zoom">Our Moment</h2>
+      <img id="moment-photo" class="moment-photo reveal reveal-zoom" src="" alt="Our Moment" />
     </section>
 
     <!-- QUOTE SECTION -->
     <section class="quote-section" id="quote-section">
       <div class="quote-content">
-        <p class="quote-text">
+        <p class="quote-text reveal reveal-left">
           "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir"
         </p>
-        <p class="quote-source">QS AR-RUM AYAT 21</p>
+        <p class="quote-source reveal reveal-zoom">QS AR-RUM AYAT 21</p>
       </div>
     </section>
 
     <!-- LOVE GIFT & DOA UCAPAN -->
     <section class="gift-section">
-      <h2 class="section-title">Love Gift</h2>
-      <p class="gift-text">
+      <h2 class="section-title reveal reveal-zoom">Love Gift</h2>
+      <p class="gift-text reveal reveal-zoom">
         Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terima kasih anda, anda dapat memberi kado secara cashless
       </p>
-      <div class="gift-card">
+      <div class="gift-card reveal reveal-zoom">
         <div class="bank-logo">BANK ALADIN SYARIAH</div>
         <div class="account-number" id="acc-number">50425349823</div>
         <button class="btn-copy" id="btn-copy">
@@ -931,8 +963,8 @@
       </div>
 
       <!-- DOA & UCAPAN -->
-      <h2 class="wishes-heading">DOA &amp; UCAPAN</h2>
-      <form class="wishes-card" id="wish-form">
+      <h2 class="wishes-heading reveal reveal-zoom">DOA &amp; UCAPAN</h2>
+      <form class="wishes-card reveal reveal-zoom" id="wish-form">
         <div class="form-group">
           <label class="form-label" for="wish-name">Nama</label>
           <input
@@ -981,8 +1013,8 @@
     <!-- CLOSING / THANK YOU -->
     <section class="closing-section" id="closing-section">
       <div class="closing-content">
-        <h2 class="closing-title">Thank You</h2>
-        <p class="closing-names">Arif &amp; Maya</p>
+        <h2 class="closing-title reveal reveal-left">Thank You</h2>
+        <p class="closing-names reveal reveal-right">Arif &amp; Maya</p>
       </div>
     </section>
   </div>
@@ -1078,6 +1110,26 @@
       sliderThumbs.appendChild(thumb);
     });
 
+    // Animasi muncul saat di-scroll
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealItems.forEach((el) => observer.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    }
+
+    // Pastikan animasi cover & hero tampil saat dibuka
+    document.querySelectorAll("#cover .reveal").forEach((el) => el.classList.add("is-visible"));
+
     // Buka Undangan & Audio
     const bgMusic = document.getElementById("bg-music");
     const musicBtn = document.getElementById("music-btn");
@@ -1093,6 +1145,12 @@
       document.getElementById("cover").classList.add("opened");
       document.body.classList.remove("locked");
       musicBtn.style.display = "flex";
+
+      setTimeout(() => {
+        document.querySelectorAll(".hero-section .reveal").forEach((el) => {
+          el.classList.add("is-visible");
+        });
+      }, 250);
 
       if (CONFIG.musicUrl) {
         bgMusic.play().then(() => {
