@@ -430,9 +430,53 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.3);
     }
 
+    /* Quote Section (QS Ar-Rum Ayat 21) */
+    .quote-section {
+      position: relative;
+      min-height: 520px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px;
+      color: var(--text-light);
+    }
+
+    .quote-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .quote-content {
+      position: relative;
+      z-index: 2;
+      max-width: 380px;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .quote-source {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
     /* Love Gift & Guestbook Section */
     .gift-section {
-      padding: 64px 20px 96px;
+      padding: 64px 20px 80px;
       background-color: var(--bg-gift);
       text-align: center;
       color: #222;
@@ -639,6 +683,48 @@
       color: #333;
     }
 
+    /* Closing / Thank You Section */
+    .closing-section {
+      position: relative;
+      min-height: 620px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: center;
+      padding: 64px 24px 88px;
+      color: var(--text-light);
+    }
+
+    .closing-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.72) 100%);
+    }
+
+    .closing-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .closing-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .closing-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.7rem;
+      font-weight: 500;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
     /* Toast Notification */
     #toast {
       position: fixed;
@@ -816,6 +902,16 @@
       <img id="moment-photo" class="moment-photo" src="" alt="Our Moment" />
     </section>
 
+    <!-- QUOTE SECTION -->
+    <section class="quote-section" id="quote-section">
+      <div class="quote-content">
+        <p class="quote-text">
+          "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir"
+        </p>
+        <p class="quote-source">QS AR-RUM AYAT 21</p>
+      </div>
+    </section>
+
     <!-- LOVE GIFT & DOA UCAPAN -->
     <section class="gift-section">
       <h2 class="section-title">Love Gift</h2>
@@ -881,6 +977,14 @@
 
       <div class="wishes-list" id="wishes-list"></div>
     </section>
+
+    <!-- CLOSING / THANK YOU -->
+    <section class="closing-section" id="closing-section">
+      <div class="closing-content">
+        <h2 class="closing-title">Thank You</h2>
+        <p class="closing-names">Arif &amp; Maya</p>
+      </div>
+    </section>
   </div>
 
   <!-- FLOATING AUDIO CONTROL -->
@@ -918,6 +1022,8 @@
         eventBg: "acara-pg.jpg",
         eventPhoto: "acara-foto.jpg",
         moment: "moment.jpg",
+        quoteBg: "moment.jpg",
+        closingBg: "hero.jpg",
         gallery: [
           "galeri1.jpg",
           "galeri2.jpg"
@@ -939,6 +1045,8 @@
     document.getElementById("event-section").style.backgroundImage = `url('${CONFIG.images.eventBg}')`;
     document.getElementById("event-photo").src = CONFIG.images.eventPhoto;
     document.getElementById("moment-photo").src = CONFIG.images.moment;
+    document.getElementById("quote-section").style.backgroundImage = `url('${CONFIG.images.quoteBg}')`;
+    document.getElementById("closing-section").style.backgroundImage = `url('${CONFIG.images.closingBg}')`;
     document.getElementById("akad-map-link").href = CONFIG.akadMapUrl;
     document.getElementById("resepsi-map-link").href = CONFIG.resepsiMapUrl;
 
