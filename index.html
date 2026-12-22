@@ -1,141 +1,823 @@
 <!DOCTYPE html>
-<html lang="id"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Undangan Arif & Maya</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
-body{background:#fff;color:#222;text-align:center}
-#cover{position:fixed;inset:0;z-index:100;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(cover.jpg) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:40px 25px 70px}
-.nama{font-family:'Playfair Display',serif;font-size:42px}
-.btn{display:block;width:100%;max-width:520px;margin:22px auto 0;background:rgba(215,222,235,.92);color:#fff;padding:16px;border-radius:14px;border:0;font-size:17px;font-weight:600;cursor:pointer;text-decoration:none}
-.hero{min-height:100vh;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(cover.jpg) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 25px 90px}
-section{padding:70px 28px;max-width:700px;margin:auto}
-.judul{font-family:'Playfair Display',serif;font-size:34px;letter-spacing:2px;margin-bottom:28px}
-.ayat{min-height:95vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(foto1.jpg) center/cover;color:#fff;max-width:none}
-.ayat p{max-width:620px;margin:auto;line-height:1.9;font-size:18px}
-.foto{width:78%;border-radius:16px;display:block;background:#ddd}
-.kiri{margin-right:auto;text-align:left}
-.kanan{margin-left:auto;text-align:right}
-.nama2{font-family:'Playfair Display',serif;font-size:38px;margin:28px 0 14px}
-.and{font-family:'Playfair Display',serif;font-size:90px;margin:50px 0}
-.date{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.65)),url(foto2.jpg) center/cover;color:#fff;padding:70px 28px}
-.date img{width:100%;max-width:650px;border-radius:16px;margin:10px auto 30px;display:block}
-.tgl{font-size:48px;letter-spacing:4px;margin:18px 0}
-.galeri{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;background:#888}
-.galeri img{width:100%;height:260px;object-fit:cover;background:#ddd}
-.abu{background:#a8a29e;padding:70px 20px}
-.abu>div{max-width:680px;margin:auto}
-.card{background:#fff;padding:32px 24px;border-radius:28px;margin:22px 0;text-align:left;box-shadow:0 5px 20px rgba(0,0,0,.08)}
-label{display:block;font-weight:600;text-align:left}
-input,textarea{width:100%;padding:14px;margin:8px 0 16px;border:1px solid #ddd;border-radius:25px}
-.radio{font-weight:400;margin:10px 0}
-.radio input{width:auto;margin:0 8px 0 0}
-.badge{background:#222;color:#fff;padding:4px 14px;border-radius:20px;font-size:13px;margin-left:8px}
-.thankyou{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:40px 20px 70px;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.55)),url(cover.jpg) center/cover;color:#fff}
-#btnMusik{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:20px;display:none;z-index:99}
-</style></head><body>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Arsyad &amp; Rifa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer: #1a1a1a;
+      --bg-light: #f8f7f5;
+      --bg-gift: #a69f9d;
+      --text-dark: #2c2c2c;
+      --text-light: #ffffff;
+      --btn-gray: #d1d3d4;
+      --btn-dark: #6f6c6b;
+      --bri-blue: #00529c;
+    }
 
-<audio id="musik" loop src="https://bgm.kurashi-dougu-memo.com/_emdash/api/media/file/01M9Y3Z2AKVYPYA8YDGK82J60J.mp3"></audio>
-<button id="btnMusik" onclick="var m=document.getElementById('musik');if(m.paused){m.play();this.innerHTML='⏸'}else{m.pause();this.innerHTML='▶'}">⏸</button>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<div id="cover">
-<div class="nama">Arif & Maya</div>
-<p style="margin-top:18px">Kepada yth :</p>
-<p><b id="tamu" style="font-size:21px">Tamu Undangan</b></p>
-<button class="btn" onclick="document.getElementById('cover').style.display='none';document.getElementById('btnMusik').style.display='block';document.getElementById('musik').play();window.scrollTo(0,0)">✉ Open Invitation</button>
-</div>
+    html {
+      scroll-behavior: smooth;
+    }
 
-<div class="hero">
-<div class="nama">Arif & Maya</div>
-<p style="letter-spacing:3px;margin-top:16px">18 . 01 . 27</p>
-</div>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-outer);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
 
-<section class="ayat">
-<p>"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir"</p>
-<p style="margin-top:35px;font-family:'Playfair Display',serif;font-size:28px;letter-spacing:2px">QS AR-RUM AYAT 21</p>
-</section>
+    /* Container Mobile-First */
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--bg-light);
+      min-height: 100vh;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    }
 
-<section>
-<div class="judul">THE WEDDING OF</div>
-<p style="line-height:1.9;font-size:18px">Ya Allah, dengan segala kesucian hati, kami bersujud memohon Ridho-Mu, untuk menuju Sunnah Rasul-Mu, membentuk keluarga yang sakinah, mawaddah, warohmah</p>
-<br><br>
-<img class="foto kiri" src="foto-andi.jpg">
-<div class="kiri"><div class="nama2">Arif Rahman</div>
-<p>Putra dari pasangan :<br>Bapak Hasani &<br>Ibu Yani Astuti (Alm.)</p></div>
-<div class="and">&</div>
-<img class="foto kanan" src="foto-sari.jpg">
-<div class="kanan"><div class="nama2">Maya Safitri</div>
-<p>Putri dari pasangan :<br>Bapak Adhi &<br>Ibu Fitriah</p></div>
-</section>
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
 
-<div class="date">
-<div class="judul">SAVE THE DATE</div>
-<img src="foto1.jpg">
-<p style="line-height:1.9;max-width:620px;margin:auto">Dengan memohon Ridho serta Rahmat Allah SWT, kami bermaksud menyelenggarakan Pernikahan kami yang Insya Allah akan diselenggarakan Pada :</p>
-<br><br>
-<div class="judul">AKAD NIKAH</div>
-<p>SENIN</p><div class="tgl">18 . 01 . 27</div>
-<p>Pukul : 09.00 WITA</p>
-<p style="font-size:30px;margin:25px">📍</p>
-<p>Kediaman Mempelai Wanita</p>
-<br><br><br>
-<div class="judul">RESEPSI</div>
-<p>MINGGU</p><div class="tgl">31 . 01 . 27</div>
-<p>Pukul : 11.00 - 14.00 WITA</p>
-<p style="font-size:30px;margin:25px">📍</p>
-<p>Rumah Mempelai Wanita</p>
-<a class="btn" href="https://maps.app.goo.gl/Vw1B5BZr5iUvmPMj8?g_st=ac" target="_blank">🗺 Lihat Map</a>
-</div>
+    /* Cover Overlay */
+    #cover {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100vh;
+      background-size: cover;
+      background-position: center;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 48px 24px 64px;
+      text-align: center;
+      color: var(--text-light);
+      transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+    }
 
-<section><div class="judul">OUR MOMENT</div></section>
-<div class="galeri">
-<img src="foto1.jpg"><img src="foto-andi.jpg">
-<img src="foto2.jpg"><img src="foto-sari.jpg">
-<img src="cover.jpg"><img src="foto3.jpg">
-<img src="foto4.jpg"><img src="cover.jpg">
-</div>
+    #cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.7) 100%);
+      z-index: 1;
+    }
 
-<div class="abu"><div>
-<div class="judul">LOVE GIFT</div>
-<p style="line-height:1.9">Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terima kasih anda, anda dapat memberi kado secara cashless</p>
-<div class="card" style="text-align:center">
-<p style="font-size:30px;font-weight:bold;color:#1d2ee0">Bank Aladin Syariah</p>
-<p style="font-size:22px;margin:18px 0" id="rekening">50425349823</p>
-<p style="cursor:pointer" onclick="navigator.clipboard.writeText(rekening.innerText);alert('Nomor rekening tersalin')">Copy 📋</p>
-<p style="margin-top:18px"><b>a/n Arif Rahman</b></p>
-</div>
-</div></div>
+    #cover.opened {
+      transform: translate(-50%, -100%);
+      opacity: 0;
+      pointer-events: none;
+    }
 
-<div class="abu" style="padding-top:10px"><div>
-<div class="judul">DOA & UCAPAN</div>
-<div class="card">
-<label>Nama</label>
-<input id="nama" placeholder="Masukkan Nama">
-<label>Pesan</label>
-<textarea id="ucapan" rows="4" placeholder="Masukkan Pesan" style="border-radius:18px"></textarea>
-<label>Kamu akan hadir?</label>
-<label class="radio"><input type="radio" name="hadir" value="Hadir" checked>Hadir</label>
-<label class="radio"><input type="radio" name="hadir" value="Tidak Hadir">Tidak Hadir</label>
-<label class="radio"><input type="radio" name="hadir" value="Ragu - ragu">Ragu - ragu</label>
-<button class="btn" style="background:#bbb" onclick="kirim()">Kirim</button>
-</div>
-<div id="daftar"></div>
-</div></div>
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
 
-<div class="thankyou">
-<p style="font-family:'Playfair Display',serif;font-size:30px">Thank You</p>
-<p style="font-family:'Playfair Display',serif;font-size:42px;margin-top:14px">Arif & Maya</p>
-</div>
+    .cover-names {
+      font-size: 2.8rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
 
-<script>
-var t=new URLSearchParams(location.search).get('to');
-if(t){tamu.innerText=t;nama.value=t}
-function kirim(){
-var h=document.querySelector('input[name=hadir]:checked').value;
-if(!nama.value||!ucapan.value)return alert('Isi nama dan pesan dulu ya');
-daftar.innerHTML='<div class="card"><b style="font-size:19px">'+nama.value+'</b><span class="badge">'+h+'</span><p style="margin-top:8px">'+ucapan.value+'</p></div>'+daftar.innerHTML;
-ucapan.value=''}
-</script>
-</body></html>
+    .cover-to {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 1.4;
+      margin-bottom: 24px;
+    }
+
+    .btn-open {
+      width: 100%;
+      max-width: 340px;
+      padding: 13px 24px;
+      background-color: rgba(220, 222, 225, 0.92);
+      color: #333;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-open:hover {
+      background-color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Main Content Hidden Scroll until Open */
+    body.locked {
+      overflow: hidden;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      height: 100vh;
+      min-height: 640px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      color: var(--text-light);
+      padding-bottom: 72px;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.65) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-names {
+      font-size: 3rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .hero-date {
+      font-size: 1rem;
+      letter-spacing: 3px;
+      font-weight: 400;
+    }
+
+    /* Couple Section */
+    .couple-section {
+      padding: 64px 24px;
+      background-color: var(--bg-light);
+      background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.8), rgba(235,233,230,0.5));
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .opening-prayer {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 360px;
+      margin: 0 auto 48px;
+      color: #444;
+    }
+
+    .couple-card {
+      margin-bottom: 24px;
+    }
+
+    .couple-card.groom {
+      text-align: left;
+    }
+
+    .couple-card.bride {
+      text-align: right;
+    }
+
+    .couple-photo {
+      width: 220px;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+
+    .couple-name {
+      font-size: 2.2rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #1f1f1f;
+    }
+
+    .couple-parents {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .ampersand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4.5rem;
+      line-height: 1;
+      margin: 24px 0;
+      color: #111;
+    }
+
+    /* Save The Date / Event Section */
+    .event-section {
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      padding: 64px 24px;
+      text-align: center;
+      color: var(--text-light);
+    }
+
+    .event-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(65, 62, 60, 0.72);
+    }
+
+    .event-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .event-highlight-photo {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 12px;
+      margin: 16px auto 24px;
+      display: block;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .event-intro {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 360px;
+      margin: 0 auto 40px;
+    }
+
+    .event-block {
+      margin-bottom: 48px;
+    }
+
+    .event-title {
+      font-size: 2.1rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .event-day {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .event-date {
+      font-size: 2.6rem;
+      font-weight: 400;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .event-time {
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .pin-icon {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 12px;
+      display: block;
+      fill: #ffffff;
+    }
+
+    .event-location {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      max-width: 340px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+      padding: 12px 20px;
+      background-color: rgba(160, 160, 160, 0.85);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.3s;
+    }
+
+    .btn-map:hover {
+      background-color: rgba(130, 130, 130, 1);
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: 48px 16px 24px;
+      background-color: #7c7775;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.02);
+    }
+
+    .slider-main {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    .slider-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .slider-thumbs img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+      opacity: 0.6;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+    }
+
+    .slider-thumbs img.active {
+      opacity: 1;
+      border-color: #3498db;
+    }
+
+    /* Our Moment Section */
+    .moment-section {
+      padding: 48px 24px;
+      background: linear-gradient(to bottom, #7c7775, #5e5a58);
+      text-align: center;
+      color: var(--text-light);
+    }
+
+    .moment-photo {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 12px;
+      margin-top: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    /* Love Gift Section */
+    .gift-section {
+      padding: 64px 24px 80px;
+      background-color: var(--bg-gift);
+      text-align: center;
+      color: #222;
+    }
+
+    .gift-text {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      max-width: 340px;
+      margin: 0 auto 32px;
+    }
+
+    .gift-card {
+      background-color: #ffffff;
+      border-radius: 14px;
+      padding: 28px 20px;
+      max-width: 340px;
+      margin: 0 auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .bank-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--bri-blue);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .account-number {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .btn-copy {
+      background: none;
+      border: 1px solid #ccc;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #333;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      transition: background 0.2s;
+    }
+
+    .btn-copy:hover {
+      background-color: #f0f0f0;
+    }
+
+    .account-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #222;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 24px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 2000;
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+
+    /* Floating Music Button */
+    #music-btn {
+      position: fixed;
+      bottom: 24px;
+      right: calc(50% - 220px);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #2d2c2b;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 900;
+    }
+
+    @media (max-width: 480px) {
+      #music-btn {
+        right: 20px;
+      }
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    #lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <div class="app-container">
+    <!-- COVER -->
+    <div id="cover">
+      <div class="cover-content">
+        <h1 class="cover-names" id="cover-names">Arsyad &amp; Rifa</h1>
+        <div class="cover-to">
+          Kepada yth :<br />
+          <strong id="guest-name">Anshor &amp; Istri</strong>
+        </div>
+        <button class="btn-open" id="btn-open">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          Open Invitation
+        </button>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero-section" id="hero">
+      <div class="hero-content">
+        <h1 class="hero-names">Arsyad &amp; Rifa</h1>
+        <p class="hero-date">29 . 11 . 26</p>
+      </div>
+    </section>
+
+    <!-- COUPLE PROFILE -->
+    <section class="couple-section">
+      <h2 class="section-title">The Wedding Of</h2>
+      <p class="opening-prayer">
+        Ya Allah, dengan segala kesucian hati, kami bersujud memohon Ridho-Mu,
+        untuk menuju Sunnah Rasul-Mu, membentuk keluarga yang sakinah, mawaddah, warohmah
+      </p>
+
+      <div class="couple-card groom">
+        <img id="groom-photo" class="couple-photo" src="" alt="Muhammad Arsyad" />
+        <h3 class="couple-name">Muhammad Arsyad</h3>
+        <p class="couple-parents">
+          Putra dari pasangan :<br />
+          Bapak Abdi Rahman &amp;<br />
+          Ibu Noor Janah
+        </p>
+      </div>
+
+      <div class="ampersand">&amp;</div>
+
+      <div class="couple-card bride">
+        <img id="bride-photo" class="couple-photo" src="" alt="Nor Arifa" />
+        <h3 class="couple-name">Nor Arifa</h3>
+        <p class="couple-parents">
+          Putri dari pasangan :<br />
+          Bapak Asnawi &amp;<br />
+          Ibu Masliah
+        </p>
+      </div>
+    </section>
+
+    <!-- SAVE THE DATE -->
+    <section class="event-section" id="event-section">
+      <div class="event-content">
+        <h2 class="section-title">Save The Date</h2>
+        <img id="event-photo" class="event-highlight-photo" src="" alt="Save The Date" />
+        <p class="event-intro">
+          Dengan memohon Ridho serta Rahmat Allah SWT, kami bermaksud menyelenggarakan
+          Pernikahan kami yang Insya Allah akan diselenggarakan Pada :
+        </p>
+
+        <div class="event-block">
+          <h3 class="event-title">AKAD NIKAH</h3>
+          <p class="event-day">JUMAT</p>
+          <p class="event-date serif">06 . 11 . 26</p>
+          <p class="event-time">Pukul : 11.00 WITA</p>
+          <svg class="pin-icon" viewBox="0 0 24 24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+          </svg>
+          <p class="event-location">Kediaman Mempelai Wanita</p>
+        </div>
+
+        <div class="event-block">
+          <h3 class="event-title">RESEPSI</h3>
+          <p class="event-day">MINGGU</p>
+          <p class="event-date serif">29 . 11 . 26</p>
+          <p class="event-time">Pukul : 09.00 WITA</p>
+          <svg class="pin-icon" viewBox="0 0 24 24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z"/>
+          </svg>
+          <p class="event-location">
+            Grand Fitria I, Blok L 04 ( Bundaran Ketiga ) Kab. Banjar Karang Intan Kalimantan Selatan
+          </p>
+          <a id="map-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-map">
+            Lihat Map
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section">
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <img id="slider-main" class="slider-main" src="" alt="Gallery Highlight" />
+      <div class="slider-thumbs" id="slider-thumbs"></div>
+    </section>
+
+    <!-- OUR MOMENT -->
+    <section class="moment-section">
+      <h2 class="section-title">Our Moment</h2>
+      <img id="moment-photo" class="moment-photo" src="" alt="Our Moment" />
+    </section>
+
+    <!-- LOVE GIFT -->
+    <section class="gift-section">
+      <h2 class="section-title">Love Gift</h2>
+      <p class="gift-text">
+        Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terima kasih anda, anda dapat memberi kado secara cashless
+      </p>
+      <div class="gift-card">
+        <div class="bank-logo">BANK BRI</div>
+        <div class="account-number" id="acc-number">789001026079538</div>
+        <button class="btn-copy" id="btn-copy">
+          Copy
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+          </svg>
+        </button>
+        <div class="account-name">a/n Muhammad Arsyad</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FLOATING AUDIO CONTROL -->
+  <audio id="bg-music" loop>
+    <source src="" type="audio/mpeg" />
+  </audio>
+  <button id="music-btn" aria-label="Toggle Musik">
+    <svg id="music-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+    </svg>
+  </button>
+
+  <!-- TOAST -->
+  <div id="toast">Nomor rekening disalin!</div>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+
+  <script>
+    // =========================================
+    // PENGATURAN MUDAH (Ganti URL Foto & Data)
+    // =========================================
+    const CONFIG = {
+      mapUrl: "https://maps.google.com/?q=Grand+Fitria+I+Karang+Intan+Banjar+Kalimantan+Selatan",
+      bankNumber: "789001026079538",
+      musicUrl: "", // Masukkan URL file .mp3 di sini jika ada
+      images: {
+        cover: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+        hero: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+        groom: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+        bride: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+        eventBg: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80",
+        eventPhoto: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
+        moment: "https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=800&q=80",
+        gallery: [
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1529634597503-139d3726fed5?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=600&q=80",
+          "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
+        ]
+      }
+    };
+
+    // Ambil nama tamu dari URL ?to=Nama+Tamu
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("to")) {
+      document.getElementById("guest-name").textContent = params.get("to");
+    }
+
+    // Pasang gambar ke elemen
+    document.getElementById("cover").style.backgroundImage = `url('${CONFIG.images.cover}')`;
+    document.getElementById("hero").style.backgroundImage = `url('${CONFIG.images.hero}')`;
+    document.getElementById("groom-photo").src = CONFIG.images.groom;
+    document.getElementById("bride-photo").src = CONFIG.images.bride;
+    document.getElementById("event-section").style.backgroundImage = `url('${CONFIG.images.eventBg}')`;
+    document.getElementById("event-photo").src = CONFIG.images.eventPhoto;
+    document.getElementById("moment-photo").src = CONFIG.images.moment;
+    document.getElementById("map-link").href = CONFIG.mapUrl;
+
+    // Render Gallery & Slider
+    const galleryGrid = document.getElementById("gallery-grid");
+    const sliderMain = document.getElementById("slider-main");
+    const sliderThumbs = document.getElementById("slider-thumbs");
+
+    sliderMain.src = CONFIG.images.gallery[0];
+
+    CONFIG.images.gallery.forEach((url, index) => {
+      // Grid item
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "Gallery " + (index + 1);
+      img.onclick = () => {
+        document.getElementById("lightbox-img").src = url;
+        document.getElementById("lightbox").style.display = "flex";
+      };
+      galleryGrid.appendChild(img);
+
+      // Slider thumbnail
+      const thumb = document.createElement("img");
+      thumb.src = url;
+      if (index === 0) thumb.classList.add("active");
+      thumb.onclick = () => {
+        sliderMain.src = url;
+        document.querySelectorAll(".slider-thumbs img").forEach(el => el.classList.remove("active"));
+        thumb.classList.add("active");
+      };
+      sliderThumbs.appendChild(thumb);
+    });
+
+    // Buka Undangan & Audio
+    const bgMusic = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    const musicIcon = document.getElementById("music-icon");
+    let isPlaying = false;
+
+    if (CONFIG.musicUrl) {
+      bgMusic.querySelector("source").src = CONFIG.musicUrl;
+      bgMusic.load();
+    }
+
+    document.getElementById("btn-open").addEventListener("click", () => {
+      document.getElementById("cover").classList.add("opened");
+      document.body.classList.remove("locked");
+      musicBtn.style.display = "flex";
+
+      if (CONFIG.musicUrl) {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+        }).catch(() => {});
+      }
+    });
+
+    musicBtn.addEventListener("click", () => {
+      if (!CONFIG.musicUrl) return;
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      } else {
+        bgMusic.play();
+        isPlaying = true;
+        musicIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      }
+    });
+
+    // Salin Nomor Rekening
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      navigator.clipboard.writeText(CONFIG.bankNumber).then(() => {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+      });
+    });
+  </script>
+</body>
+</html>
