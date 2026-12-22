@@ -16,7 +16,8 @@
       --text-light: #ffffff;
       --btn-gray: #d1d3d4;
       --btn-dark: #6f6c6b;
-      --aladin-blue: #0077b6;
+      --dana-blue: #008ce6;
+      --bri-blue: #00529c;
     }
 
     * {
@@ -521,12 +522,18 @@
       margin: 0 auto 32px;
     }
 
+    .gift-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 360px;
+      margin: 0 auto 56px;
+    }
+
     .gift-card {
       background-color: #ffffff;
       border-radius: 14px;
-      padding: 28px 20px;
-      max-width: 360px;
-      margin: 0 auto 56px;
+      padding: 26px 20px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.12);
     }
 
@@ -534,17 +541,25 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 1.25rem;
-      color: var(--aladin-blue);
       letter-spacing: 0.5px;
       margin-bottom: 12px;
     }
 
+    .bank-logo.dana {
+      color: var(--dana-blue);
+    }
+
+    .bank-logo.bri {
+      color: var(--bri-blue);
+    }
+
     .account-number {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 600;
       letter-spacing: 1px;
       margin-bottom: 10px;
       color: #222;
+      word-break: break-all;
     }
 
     .btn-copy {
@@ -872,7 +887,7 @@
 
       <div class="couple-card bride">
         <img id="bride-photo" class="couple-photo reveal reveal-right" src="" alt="Maya Safitri" />
-        <h3 class="couple-name reveal reveal-right">Nor Maya Safitri</h3>
+        <h3 class="couple-name reveal reveal-right">Maya Safitri</h3>
         <p class="couple-parents reveal reveal-right">
           Putri dari pasangan :<br />
           Bapak Adhi &amp;<br />
@@ -950,16 +965,30 @@
       <p class="gift-text reveal reveal-zoom">
         Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terima kasih anda, anda dapat memberi kado secara cashless
       </p>
-      <div class="gift-card reveal reveal-zoom">
-        <div class="bank-logo">BANK ALADIN SYARIAH</div>
-        <div class="account-number" id="acc-number">50425349823</div>
-        <button class="btn-copy" id="btn-copy">
-          Copy
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
-          </svg>
-        </button>
-        <div class="account-name">a/n Arif Rahman</div>
+      <div class="gift-cards">
+        <div class="gift-card reveal reveal-zoom">
+          <div class="bank-logo dana">DANA</div>
+          <div class="account-number">081545033637</div>
+          <button class="btn-copy" data-copy="081545033637">
+            Copy
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+          </button>
+          <div class="account-name">a/n Arif Rahman</div>
+        </div>
+
+        <div class="gift-card reveal reveal-zoom">
+          <div class="bank-logo bri">BANK BRI</div>
+          <div class="account-number">453501042353535</div>
+          <button class="btn-copy" data-copy="453501042353535">
+            Copy
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+            </svg>
+          </button>
+          <div class="account-name">a/n Arif Rahman</div>
+        </div>
       </div>
 
       <!-- DOA & UCAPAN -->
@@ -1044,8 +1073,7 @@
     const CONFIG = {
       akadMapUrl: "https://maps.app.goo.gl/o2T19pCCDYUrRY1y9?g_st=ac",
       resepsiMapUrl: "https://maps.app.goo.gl/KMnKjMhkCouHfFun6?g_st=ac",
-      bankNumber: "50425349823",
-      musicUrl: "musik.mp3", // Upload file musik.mp3 di folder yang sama dengan index.html
+      musicUrl: "musik.mp3",
       images: {
         cover: "cover.jpg",
         hero: "hero.jpg",
@@ -1192,10 +1220,15 @@
       setTimeout(() => toast.classList.remove("show"), 2500);
     }
 
-    // Salin Nomor Rekening
-    document.getElementById("btn-copy").addEventListener("click", () => {
-      navigator.clipboard.writeText(CONFIG.bankNumber).then(() => {
-        showToast("Nomor rekening disalin!");
+    // Salin Nomor DANA / BRI
+    document.querySelectorAll(".btn-copy").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const value = btn.getAttribute("data-copy");
+        navigator.clipboard.writeText(value).then(() => {
+          showToast("Nomor disalin!");
+        }).catch(() => {
+          showToast("Gagal menyalin otomatis");
+        });
       });
     });
 
