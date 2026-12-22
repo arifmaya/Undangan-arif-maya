@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Undangan Arif & Maya</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&family=Playfair+Display&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
 body{background:#fdf8f3;color:#5b4a3f;text-align:center}
@@ -12,6 +12,7 @@ body{background:#fdf8f3;color:#5b4a3f;text-align:center}
 .btn{display:inline-block;margin-top:22px;background:#b08d57;color:#fff;padding:14px 30px;border-radius:30px;border:0;font-size:16px;cursor:pointer;text-decoration:none}
 section{padding:60px 20px;max-width:700px;margin:auto}
 .judul{font-family:'Great Vibes',cursive;font-size:46px;color:#b08d57;margin-bottom:16px}
+.judul2{font-family:'Playfair Display',serif;font-size:32px;letter-spacing:2px;color:#222;margin-bottom:24px}
 .card{background:#fff;padding:28px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.07);margin:18px 0}
 .foto{width:100%;border-radius:18px}
 .bulat{width:160px;height:160px;object-fit:cover;border-radius:50%;border:4px solid #b08d57;background:#e8dcc8}
@@ -20,12 +21,22 @@ section{padding:60px 20px;max-width:700px;margin:auto}
 .countdown{display:flex;justify-content:center;gap:10px}
 .countdown div{background:#b08d57;color:#fff;width:70px;padding:12px 0;border-radius:12px}
 .countdown b{font-size:22px;display:block}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+input,textarea{width:100%;padding:14px;margin:8px 0 16px;border:1px solid #ddd;border-radius:25px}
+label{text-align:left;display:block;font-weight:600}
+.radio{text-align:left;font-weight:400;margin:10px 0}
+.radio input{width:auto;margin:0 8px 0 0}
+.abu{background:#a8a29e;max-width:none}
+.abu>div{max-width:700px;margin:auto}
+.ayat{min-height:90vh;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(cover.jpg) center/cover;color:#fff;max-width:none;padding:60px 30px}
+.ayat p{max-width:600px;margin:0 auto;line-height:1.8;font-size:18px}
+.thankyou{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:40px 20px 70px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url(cover.jpg) center/cover;color:#fff;max-width:none}
+.badge{background:#222;color:#fff;padding:4px 14px;border-radius:20px;font-size:13px;margin-left:8px}
 footer{padding:35px 20px;background:#f3e8d8}
-#btnMusik{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;border:0;background:#b08d57;color:#fff;font-size:21px;display:none;z-index:99}
+#btnMusik{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;border:0;background:#222;color:#fff;font-size:18px;display:none;z-index:99}
 </style></head><body>
 <audio id="musik" loop src="https://bgm.kurashi-dougu-memo.com/_emdash/api/media/file/01M9Y3Z2AKVYPYA8YDGK82J60J.mp3"></audio>
-<button id="btnMusik" onclick="var m=document.getElementById('musik');if(m.paused){m.play();this.innerHTML='⏸️'}else{m.pause();this.innerHTML='🎵'}">⏸️</button>
+<button id="btnMusik" onclick="var m=document.getElementById('musik');if(m.paused){m.play();this.innerHTML='⏸'}else{m.pause();this.innerHTML='▶'}">⏸</button>
+
 <div id="cover">
 <p style="letter-spacing:3px">THE WEDDING OF</p>
 <div class="nama">Arif & Maya</div>
@@ -33,6 +44,12 @@ footer{padding:35px 20px;background:#f3e8d8}
 <p style="margin-top:32px">Kepada Yth.<br>Bapak/Ibu/Saudara/i<br><b id="tamu" style="font-size:20px">Tamu Undangan</b></p>
 <button class="btn" onclick="document.getElementById('cover').style.display='none';document.getElementById('btnMusik').style.display='block';document.getElementById('musik').play();window.scrollTo(0,0)">💌 Buka Undangan</button>
 </div>
+
+<section class="ayat">
+<p>"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir"</p>
+<p style="margin-top:35px;font-family:'Playfair Display',serif;font-size:28px;letter-spacing:2px">QS AR-RUM AYAT 21</p>
+</section>
+
 <section>
 <p>Assalamu'alaikum Warahmatullahi Wabarakatuh</p><br>
 <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan kami:</p>
@@ -43,11 +60,13 @@ footer{padding:35px 20px;background:#f3e8d8}
 <img class="bulat" src="foto-sari.jpg"><div class="judul">Maya Safitri</div>
 <p>Putri dari Bapak Adhi & Ibu Fitriah</p>
 </div></section>
+
 <section><div class="judul">Love Story</div>
 <div class="card"><b>Pertama Bertemu</b><p>Kami pertama kali bertemu dan saling mengenal.</p></div>
 <div class="card"><b>Lamaran</b><p>Dengan niat baik, kami melangkah ke jenjang yang lebih serius.</p></div>
 <div class="card"><b>Pernikahan</b><p>Insya Allah kami akan mengikat janji suci pernikahan.</p></div>
 </section>
+
 <section><div class="judul">Save The Date</div>
 <div class="countdown">
 <div><b id="hari">0</b>Hari</div><div><b id="jam">0</b>Jam</div>
@@ -58,30 +77,46 @@ footer{padding:35px 20px;background:#f3e8d8}
 <div class="card"><h3>RESEPSI</h3><br><p><b>Minggu, 31 Januari 2027</b><br>11.00 - 14.00 WITA<br><br>Rumah Mempelai Wanita</p>
 <a class="btn" href="https://maps.app.goo.gl/Vw1B5BZr5iUvmPMj8?g_st=ac" target="_blank">📍 Lihat Lokasi</a></div>
 </section>
-<section><div class="judul">Our Moments</div>
+
+<section><div class="judul2">OUR MOMENT</div>
 <img class="foto" src="foto1.jpg">
 <div class="galeri"><img src="foto2.jpg"><img src="foto3.jpg"><img src="foto4.jpg"><img src="cover.jpg"></div>
 </section>
-<section><div class="judul">Amplop Digital</div>
-<div class="card" style="color:#1e3a8a;text-align:left;border:2px solid #2563eb">
-<div style="width:190px;color:#1d2ee0;line-height:1">
-<div style="font-size:16px;font-weight:bold">Bank</div>
-<div style="font-size:50px;font-weight:bold;letter-spacing:-2px">Aladin</div>
-<div style="font-size:16px;text-align:right">Syariah</div></div>
-<div style="width:46px;height:34px;background:#f59e0b;border-radius:7px;margin:24px 0 18px"></div>
-<p style="letter-spacing:2px;font-size:20px;font-weight:bold" id="rekening">50425349823</p>
-<p style="margin-top:14px">ARIF RAHMAN</p>
-<button class="btn" style="background:#1d2ee0;width:100%" onclick="navigator.clipboard.writeText(document.getElementById('rekening').innerText);alert('Nomor rekening tersalin')">Salin Nomor</button>
+
+<section class="abu"><div>
+<div class="judul2">LOVE GIFT</div>
+<p style="line-height:1.9;color:#222">Doa restu anda merupakan karunia yang sangat berarti bagi kami dan jika memberi adalah ungkapan tanda terima kasih anda, anda dapat memberi kado secara cashless</p>
+<div class="card" style="border-radius:28px;padding:38px 24px">
+<p style="font-size:30px;font-weight:bold;color:#1d2ee0">Bank Aladin Syariah</p>
+<p style="font-size:22px;margin:18px 0" id="rekening">50425349823</p>
+<p style="cursor:pointer" onclick="navigator.clipboard.writeText(document.getElementById('rekening').innerText);alert('Nomor rekening tersalin')">Copy 📋</p>
+<p style="margin-top:18px"><b>a/n Arif Rahman</b></p>
+</div>
 </div></section>
-<section><div class="judul">Ucapan</div>
-<div class="card">
-<input id="nama" placeholder="Nama kamu">
-<select id="hadir"><option>Hadir</option><option>Tidak Hadir</option><option>Masih Ragu</option></select>
-<textarea id="ucapan" placeholder="Tulis ucapan & doa..."></textarea>
-<button class="btn" style="width:100%" onclick="kirim()">Kirim Ucapan</button>
-<div id="daftar" style="text-align:left;margin-top:20px"></div>
+
+<section class="abu" style="padding-top:10px"><div>
+<div class="judul2">DOA & UCAPAN</div>
+<div class="card" style="border-radius:28px;text-align:left">
+<label>Nama</label>
+<input id="nama" placeholder="Masukkan Nama">
+<label>Pesan</label>
+<textarea id="ucapan" rows="4" placeholder="Masukkan Pesan" style="border-radius:18px"></textarea>
+<label>Kamu akan hadir?</label>
+<label class="radio"><input type="radio" name="hadir" value="Hadir" checked>Hadir</label>
+<label class="radio"><input type="radio" name="hadir" value="Tidak Hadir">Tidak Hadir</label>
+<label class="radio"><input type="radio" name="hadir" value="Ragu - ragu">Ragu - ragu</label>
+<button class="btn" style="width:100%;background:#bbb" onclick="kirim()">Kirim</button>
+</div>
+<div id="daftar" style="text-align:left"></div>
 </div></section>
+
+<section class="thankyou">
+<p style="font-family:'Playfair Display',serif;font-size:30px">Thank You</p>
+<p style="font-family:'Playfair Display',serif;font-size:42px;margin-top:14px">Arif & Maya</p>
+</section>
+
 <footer>Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.<br><br><b>Arif & Maya</b></footer>
+
 <script>
 var t=new URLSearchParams(location.search).get('to');
 if(t){document.getElementById('tamu').innerText=t;document.getElementById('nama').value=t}
@@ -89,7 +124,10 @@ var target=new Date('2027-01-18T09:00:00').getTime();
 setInterval(function(){var s=Math.max(0,target-Date.now());
 hari.innerText=Math.floor(s/86400000);jam.innerText=Math.floor(s/3600000)%24;
 menit.innerText=Math.floor(s/60000)%60;detik.innerText=Math.floor(s/1000)%60},1000);
-function kirim(){if(!nama.value||!ucapan.value)return alert('Isi nama dan ucapan dulu ya');
-daftar.innerHTML+='<p><b>'+nama.value+'</b> ('+hadir.value+')<br>'+ucapan.value+'</p><hr>';ucapan.value=''}
+function kirim(){
+var h=document.querySelector('input[name=hadir]:checked').value;
+if(!nama.value||!ucapan.value)return alert('Isi nama dan pesan dulu ya');
+daftar.innerHTML='<div class="card" style="border-radius:18px"><b style="font-size:19px">'+nama.value+'</b><span class="badge">'+h+'</span><p style="margin-top:8px">'+ucapan.value+'</p></div>'+daftar.innerHTML;
+ucapan.value=''}
 </script>
 </body></html>
